@@ -1,0 +1,352 @@
+{
+  "info": {
+    "name": "Mini School ERP API",
+    "_postman_id": "1b23ff6d-4e85-4ec2-9fdf-b56ca8d7d110",
+    "description": "Collection for Mini School ERP backend APIs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "School Onboarding",
+      "item": [
+        {
+          "name": "Create School",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Sunrise Public School\",\n  \"address\": \"MG Road, Indore\",\n  \"phone\": \"+91-9000000001\",\n  \"email\": \"admin@sunrise.edu.in\",\n  \"subscription_plan\": \"starter\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/schools/onboard"
+          }
+        },
+        {
+          "name": "Create Academic Year",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"2025-26\",\n  \"start_date\": \"2025-04-01\",\n  \"end_date\": \"2026-03-31\",\n  \"is_current\": true\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/schools/academic-years"
+          }
+        },
+        {
+          "name": "Create Class",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"academic_year_id\": \"{{academicYearId}}\",\n  \"name\": \"5\",\n  \"section\": \"A\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/schools/classes"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"school_id\": \"{{schoolId}}\",\n  \"name\": \"School Admin\",\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\",\n  \"role\": \"school_admin\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/auth/register"
+          }
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const jsonData = pm.response.json();",
+                  "pm.collectionVariables.set('token', jsonData.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"school_id\": \"{{schoolId}}\",\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/auth/login"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Students",
+      "item": [
+        {
+          "name": "Create Student",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"admission_no\": \"ADM-1001\",\n  \"first_name\": \"Aarav\",\n  \"last_name\": \"Sharma\",\n  \"date_of_birth\": \"2015-07-10\",\n  \"gender\": \"male\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/students"
+          }
+        },
+        {
+          "name": "List Students",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/students?q="
+          }
+        }
+      ]
+    },
+    {
+      "name": "Fees",
+      "item": [
+        {
+          "name": "Create Fee Structure",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"class_id\": \"{{classId}}\",\n  \"fee_type\": \"Tuition\",\n  \"amount\": 1500,\n  \"frequency\": \"monthly\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/fees/structures"
+          }
+        },
+        {
+          "name": "Assign Fee",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"student_id\": \"{{studentId}}\",\n  \"fee_structure_id\": \"{{feeStructureId}}\",\n  \"due_date\": \"2026-03-10\",\n  \"amount_due\": 1500\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/fees/assignments"
+          }
+        },
+        {
+          "name": "Due Report",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/fees/due-report"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Payments",
+      "item": [
+        {
+          "name": "Record Payment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"student_id\": \"{{studentId}}\",\n  \"amount\": 500,\n  \"payment_date\": \"2026-03-02\",\n  \"mode\": \"cash\",\n  \"reference_no\": null,\n  \"items\": [\n    {\n      \"fee_assignment_id\": \"{{feeAssignmentId}}\",\n      \"amount_paid\": 500\n    }\n  ]\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/payments"
+          }
+        },
+        {
+          "name": "Collection Report",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/payments/collection-report"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Attendance",
+      "item": [
+        {
+          "name": "Create Attendance Session",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"class_id\": \"{{classId}}\",\n  \"attendance_date\": \"2026-03-02\",\n  \"records\": [\n    { \"student_id\": \"{{studentId}}\", \"status\": \"present\" }\n  ]\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/attendance/sessions"
+          }
+        },
+        {
+          "name": "Monthly Summary",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/attendance/monthly-summary?month=2026-03"
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:4000"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "schoolId",
+      "value": "11111111-1111-1111-1111-111111111111"
+    },
+    {
+      "key": "email",
+      "value": "schooladmin@sunrise.edu.in"
+    },
+    {
+      "key": "password",
+      "value": "Password@123"
+    },
+    {
+      "key": "academicYearId",
+      "value": "22222222-2222-2222-2222-222222222222"
+    },
+    {
+      "key": "classId",
+      "value": "33333333-3333-3333-3333-333333333331"
+    },
+    {
+      "key": "studentId",
+      "value": "55555555-5555-5555-5555-555555555551"
+    },
+    {
+      "key": "feeStructureId",
+      "value": "66666666-6666-6666-6666-666666666661"
+    },
+    {
+      "key": "feeAssignmentId",
+      "value": "77777777-7777-7777-7777-777777777772"
+    }
+  ]
+}
